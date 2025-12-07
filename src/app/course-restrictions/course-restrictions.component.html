@@ -1,0 +1,52 @@
+<div class="line">
+    <p class="marg">בחר שלב</p>
+    <div class="marg" class="card flex justify-content-center">
+        <p-dropdown [options]="showCoursesField" [(ngModel)]="selectedCourseField" placeholder="השלב הנבחר"(onChange)="showTheType()"
+            ></p-dropdown>
+    </div>
+    <!-- <div class="marg" class="card flex justify-content-center">
+        <p-dropdown [options]="showRestrictions" [(ngModel)]="selectedRestriction" 
+            placeholder="ההגבלה הנבחרת" ></p-dropdown>
+    </div> -->
+    <button class="marg" id="plusButton" (click)="addRestriction()">
+        <i class="pi pi-plus-circle"></i>
+    </button>
+
+</div>
+<div class="line">
+    <!-- number -->
+    <p-inputNumber inputId="integeronly" *ngIf="numberFlag" [(ngModel)]="courseRestrictions.min"(onBlur)="funcIsNotChanged()"> </p-inputNumber>
+    <p-inputNumber inputId="integeronly" *ngIf="numberFlag" [(ngModel)]="courseRestrictions.max"(onBlur)="funcIsNotChanged()"> </p-inputNumber>
+
+    <!-- date -->
+    <div class="card flex justify-content-center">
+        <p-calendar [showIcon]="true" *ngIf="dateFlag" [(ngModel)]="courseRestrictions.startDate"
+            (onBlur)="funcIsNotChanged()"></p-calendar>
+    </div>
+    <div class="card flex justify-content-center">
+        <p-calendar [showIcon]="true" *ngIf="dateFlag" [(ngModel)]="courseRestrictions.endDate" (onBlur)="funcIsNotChanged()"></p-calendar>
+           
+    </div>
+    <!-- text -->
+    <div class="card flex justify-content-center">
+        <input type="text" pInputText *ngIf="textFlag" (onBlur)="funcIsNotChanged()" />
+    </div>
+
+    <div class="card flex justify-content-center">
+        <p-button label="Submit" [disabled]="isNotChanged" (click)="saveTheRestrictions()"></p-button>
+    </div>
+</div>
+
+<h4 class="filter">הסינון שלך:</h4>
+
+<div class="filter" *ngFor="let c of courseRestrictionsArr">
+    <p>{{c.buildingCurriculumID}}</p>
+    <h5 *ngIf="c.startDate">מתאריך</h5>
+    <p *ngIf="c.startDate">{{c.startDate}}</p>
+    <h5 *ngIf="c.endDate">עד תאריך</h5>
+    <p *ngIf="c.endDate">{{c.endDate}}</p>
+    <h5 *ngIf="c.min">מס מינימום</h5>
+    <p *ngIf="c.min">{{c.min}}</p>
+    <h5 *ngIf="c.max">מס מקסימום</h5>
+    <p *ngIf="c.max">{{c.max}}</p>
+</div>

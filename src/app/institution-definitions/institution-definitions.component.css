@@ -1,0 +1,154 @@
+:host ::ng-deep {
+  font-family: Almoni DL AAA;
+
+  /* .p-inputnumber-input,
+  .p-inputtext {
+    margin-left: 1%;
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #F5F5F5;
+    font-family: Almoni DL AAA;
+    
+  } */
+
+  .p-button {
+    color: gray;
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #F5F5F5;
+    font-family: Almoni DL AAA;
+    width: 15%;
+    direction: ltr;
+  }
+
+  .p-dropdown {
+    margin-left: 1%;
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #F5F5F5;
+    font-family: Almoni DL AAA;
+    width: 15%;
+    text-align: center;
+  }
+
+  body {
+    direction: ltr;
+  }
+
+  .svg {
+    width: 28px;
+    height: 26.197px;
+    flex-shrink: 0;
+
+  }
+
+  .ng-star-inserted {
+    border: none;
+  }
+}
+
+.inp {
+  margin-left: 1%;
+  border-radius: 41px;
+  border: 1px solid #000;
+  background: #F5F5F5;
+  font-family: Almoni DL AAA;
+}
+
+
+
+label {
+  padding: 12px 12px 12px 0;
+}
+
+.col-25 {
+  width: 7%;
+}
+
+.col-75 {
+  width: 87%;
+}
+
+.row {
+  margin: 1%;
+  display: flex;
+}
+
+.column {
+  display: block;
+  margin-right: 8%;
+
+}
+
+.column-inp {
+  margin-top: 1%;
+
+}
+
+.container {
+  direction: rtl;
+}
+
+.program {
+  margin-right: 9%;
+}
+
+.input-container {
+  position: relative;
+
+}
+
+.inner-span {
+  position: absolute;
+  top: 50%;
+  right: 0.8px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #AFAFAF;
+  background-color: black;
+  width: 2.6%;
+  height: 96%;
+  border-radius: 41px;
+  text-align: center;
+  padding-top: 0.75%;
+}
+
+input::placeholder {
+  text-align: center;
+}
+
+input {
+  text-align: center;
+}
+
+
+
+@media only screen and (max-width: 800px) {
+  .inner-span {
+    position: absolute;
+    top: 50%;
+    right: 0.8px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #AFAFAF;
+    background-color: black;
+    width: 1.5%;
+    height: 92%;
+    border-radius: 41px;
+    text-align: center;
+    padding-top: 0.75%;
+  }
+  .p-dropdown{
+    width: 15%;
+  }
+}
+
+/* @media only screen and (max-width: 800px) {
+  .small-size {
+    display: block;
+    margin-bottom: 1.5%;
+  }
+  .bigInput{
+    width: 250px;
+  }
+} */

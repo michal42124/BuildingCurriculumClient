@@ -1,0 +1,20 @@
+.inline-container {
+    display: flex;
+    align-items: center;
+    direction: rtl;
+  }
+  #ccc{
+    display: flex;
+    justify-content: center;
+    padding: 2%;
+  }
+  #p{
+    padding-right: 1%;
+    padding-left: 1%;
+  }
+  h2{
+    direction: rtl;
+  }
+  h2,p{
+    margin-right: 8%;
+  }

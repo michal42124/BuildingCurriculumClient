@@ -1,0 +1,13 @@
+p-button{
+  margin: 3%;
+  }
+  .button-container{
+
+      margin-right: 50%;
+      display: flex;
+      justify-content: space-around;
+      flex: flex;
+  }
+  .icon-container{
+      background-color: brown;
+  }

@@ -1,0 +1,62 @@
+<form action="/action_page.php" id="f1" (ngSubmit)="save(myForm)" #myForm="ngForm" name="allForm">
+    <div class="container">
+        <div class="program">לתוכניות:</div>
+        <div class="row">
+            <div class="col-25">
+                <label for="fname">מחיר</label>
+            </div>
+            <div class="col-75">
+                <input type="text" pInputText name="generalRestrictionsMinPrice"
+                    [(ngModel)]="generalRestrictions.minPrice" class="small-size bigInput inp" placeholder="מינומום" />
+
+                <input type="text" pInputText name="generalRestrictionsMaxPrice"
+                    [(ngModel)]="generalRestrictions.maxPrice" class="small-size bigInput inp" placeholder="מקסימום" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-25">
+                <label for="fname">מס' שעות</label>
+            </div>
+            <div class="col-75">
+                <input type="text" pInputText name="generalRestrictionsMinHours"
+                    [(ngModel)]="generalRestrictions.minHours" class="small-size bigInput inp" placeholder="מינומום" />
+
+                <input type="text" pInputText name="generalRestrictionsMaxHours"
+                    [(ngModel)]="generalRestrictions.maxHours" class="small-size bigInput inp" placeholder="מקסימום" />
+            </div>
+        </div>
+        <div class="column">
+            <div class="column-inp"> <label for="fname">הגבלות בקורסים:</label></div>
+
+            <div class="column-inp input-container">
+                <p-dropdown appendTo="body" [options]="lessons" [(ngModel)]="courseRestrictions.course1" [filter]="true"
+                    filterBy="name" name="courseRestrictionsCourse1" [showClear]="true" placeholder="קורס 1" optionLabel="name"
+                    class="small-size dropdown" dir="rtl"></p-dropdown>
+                <span class="inner-span">1</span>
+            </div>
+
+            <div class="column-inp"><p-dropdown appendTo="body" [options]="lessons"
+                    [(ngModel)]="courseRestrictions.conditionID" [filter]="true" filterBy="name"
+                    name="courseRestrictionsConditionID" [showClear]="true" placeholder="תנאי"
+                    class="small-size dropdown" dir="rtl" optionLabel=""></p-dropdown></div>
+
+            <div class="column-inp input-container">
+                <p-dropdown appendTo="body" [options]="lessons" [(ngModel)]="courseRestrictions.course2" [filter]="true"
+                    filterBy="name" name="courseRestrictionsCourse2" [showClear]="true" placeholder="קורס 2"
+                    class="small-size dropdown" dir="rtl"></p-dropdown>
+                <span class="inner-span">2</span>
+            </div>
+
+            <div class="column-inp"><p-button label="הוסף מגבלה " (click)="addRestriction()" class="buttonInp">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="26" viewBox="0 0 28 28" fill="none">
+                        <path
+                            d="M27.5 13.9898C27.5 20.9168 21.4877 26.5881 14 26.5881C6.51228 26.5881 0.5 20.9168 0.5 13.9898C0.5 7.06277 6.51228 1.39148 14 1.39148C21.4877 1.39148 27.5 7.06277 27.5 13.9898Z"
+                            stroke="#393939" />
+                        <line x1="6" y1="14.4254" x2="21" y2="14.4254" stroke="#393939" />
+                        <line x1="13.5" y1="7.44067" x2="13.5" y2="21.4746" stroke="#393939" />
+                    </svg>
+                </p-button></div>
+        </div>
+    </div>
+    <button pButton type="submit" label="שמור עמוד והמשך" class="sub" class="small-size"></button>
+</form>

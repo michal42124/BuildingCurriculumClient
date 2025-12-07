@@ -1,0 +1,123 @@
+<br>
+<div class="flex py-2 justify-content-center">
+    <p-dropdown [style]="{border:'1px solid black'}" class="p-dropdown" appendTo="body"
+        [options]="buildingcurriculumArr" [(ngModel)]="selectedBuildingCurriculum" ngDefaultControl
+        placeholder="בחר סוג תכנית" optionLabel="buildingCurriculumName"
+        (ngModelChange)="selectedBuildingCurriculumFunc()" dir="rtl"></p-dropdown>
+</div>
+<br>
+<div class="page">
+   
+
+
+    <p-table *ngIf="selectedBuildingCurriculum" [value]="scheduleTable" [tableStyle]="{ 'min-width': '50rem'}"
+        class="schedule-table">
+        <ng-template *ngIf="buildingCurriculumDaysArr" pTemplate="header">
+            <tr>
+                <th></th>
+                <th *ngFor="let day of buildingCurriculumDaysArr">{{ day.t_Days.dayName }}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+            <tr>
+                <!-- [style]="{backgroundColor:'transparent'}" -->
+                <!-- <td>{{ row.startTime }}</td> -->
+                <!-- <ng-container *ngIf="row.startTime">
+                    <td *ngFor="let cell of buildingCurriculumDaysArr"></td>
+                </ng-container> -->
+
+                <td *ngFor="let cell of row;let j=index" [style.background-color]="scheduleTable[rowIndex][j].color"
+                    [ngClass]="{'event': j !== 0}" (click)="handleClick(rowIndex,j)">
+                    <p *ngIf="j===0">{{ getHours(cell.endTime) }} - {{ getHours(cell.startTime) }}</p>
+
+                    <div *ngIf="j!==0" (click)="handleClick(rowIndex,j)"
+                        [style.background-color]="scheduleTable[rowIndex][j].color"
+                        class="card flex justify-content-right my-container" value="scheduleTable[rowIndex][j].event">
+                        <div class="icon-event">
+                            <div class="icons">
+                                <div class="trash">
+                                    <p-button *ngIf="scheduleTable[rowIndex][j].trash" styleClass="custom-icon"
+                                        icon="pi pi-trash" (click)="deleteEvent(rowIndex,j,$event)">
+                                    </p-button>
+                                </div>
+                                <div class="edit">
+                                    <p-button *ngIf="scheduleTable[rowIndex][j].edit" styleClass="custom-icon"
+                                        icon="pi pi-file-edit" (click)="edit(rowIndex,j)">
+                                    </p-button>
+                                </div>
+                            </div>
+                            <div class="dropdown-container">
+                                <p-dropdown appendTo="body" [options]="options"
+                                    [(ngModel)]="selectedGroupSemesterPerCourse" [filter]="true"
+                                    filterBy="value.meetingName" [showClear]="true" placeholder="בחר קורס"
+                                    *ngIf="scheduleTable[rowIndex][j].showPdropDown" (onChange)="saveEvent()"
+                                    class="p-dropdown center-dropdown" id="group-dropdown"
+                                    [style]="{border:'1px solid black'}">
+                                    <ng-template let-option pTemplate="selectedItem">
+                                        {{ option.value.meetingName }}
+                                    </ng-template>
+                                    <ng-template let-option pTemplate="item">
+                                        <p-accordion [multiple]="true" [activeIndex]="[0]" class="tooltip-container"
+                                            id="p-accordion" [pTooltip]="(option.value.apP_Course.cost + this.sumPrice > this.selectedBuildingCurriculum.maxPrice) ?
+                         ((option.value.apP_Course.hours + this.sumHours > this.selectedBuildingCurriculum.maxHours) ?
+                         'מדי הרבה שעות והמחיר גבוה מדי' : 'המחיר גבוה מדי') :
+                         ((option.value.apP_Course.hours + this.sumHours > this.selectedBuildingCurriculum.maxHours) ?
+                         'מדי הרבה שעות' : '')" tooltipPosition="right" tooltipEvent="hover">
+                                            <!-- <button (click)="toggleAccordionClass($event)">^</button> -->
+                                            <p-accordionTab (click)="openAccordionContent($event)"
+                                                header="{{ option.value.meetingName }}">
+
+                                                <div>
+                                                    שעות : {{ option.value.apP_Course.hours }}
+                                                    <br>
+                                                    מחיר : {{ option.value.apP_Course.cost }}
+                                                </div>
+
+                                            </p-accordionTab>
+                                        </p-accordion>
+                                    </ng-template>
+                                </p-dropdown>
+                                <div class="subject" *ngIf="j!==0&&scheduleTable[rowIndex][j].event">
+                                    {{scheduleTable[rowIndex][j].event}}
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="scheduleTable[rowIndex][j].event" [pTooltip]="tooltipText" class="tooltip"></div>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <div class="pie" *ngIf="selectedBuildingCurriculum">
+
+        <div class="card flex justify-content-center" class="pp">
+            <p id="pie-label">מחיר</p>
+            <p-chart type="pie" [data]="dataPrice" [options]="optionsPie"></p-chart>
+        </div>
+
+        <div class="card flex justify-content-center" class="pp">
+            <p [style]="{textAlign:'center'}" id="pie-label">סוג למידה</p>
+            <p-chart type="pie" [data]="dataTypeLearn" [options]="optionsPie"></p-chart>
+        </div>
+
+        <div class="card flex justify-content-center" class="pp">
+            <p id="pie-label">שעות</p>
+            <p-chart type="pie" [data]="dataHours" [options]="optionsPie"></p-chart>
+        </div>
+
+        <div class="card flex justify-content-center" class="pp">
+            <p id="pie-label">תוכן</p>
+            <p-chart type="pie" [data]="dataContent" [options]="optionsPie"></p-chart>
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+
+</div>
+<button pButton label="שמור" styleClass="p-button-outlined p-button-secondary" [disabled]="submit"
+    (click)="saveChanges()" class="save-event">
+</button>
+<button pButton label="שמור כטיוטה" styleClass="p-button-outlined p-button-secondary" [disabled]="false"
+    (click)="saveDraftChanges()" class="save-event"></button>

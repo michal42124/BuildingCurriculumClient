@@ -1,0 +1,183 @@
+:host ::ng-deep {
+
+  font-family: Almoni DL AAA;
+
+  .p-inputnumber-input,
+  .p-inputtext {
+    margin-left: 10px;
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #F5F5F5;
+    font-family: Almoni DL AAA;
+  }
+
+
+
+
+  .p-calendar .p-inputtext {
+    flex: 1 1 auto;
+    width: 1%;
+    text-align: right;
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #F5F5F5;
+    font-family: Almoni DL AAA;
+  }
+
+  .p-dropdown-filter {
+    text-align: left;
+  }
+
+  .svg {
+    width: 28px;
+    height: 26.197px;
+    flex-shrink: 0;
+  }
+
+  .p-dropdown {
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #F5F5F5;
+    font-family: Almoni DL AAA;
+  }
+
+  .p-dropdown-item {
+    border-radius: 25px !important;
+  }
+
+
+  .ng-star-inserted {
+    border: none;
+  }
+
+  .p-button {
+    border-radius: 41px;
+    border: 1px solid #000;
+    background: #18214C;
+    color: white;
+    font-family: Almoni DL AAA;
+    direction: ltr;
+  }
+
+  .p-selectbutton {
+    border-radius: 25px !important;
+    direction: ltr !important;
+    margin-left: 81%;
+  }
+
+  .p-button:enabled:hover {
+    background: #18214C;
+    border-color: #18214C !important;
+  }
+
+  .p-buttonset .p-button:not(:first-of-type):not(:last-of-type) {
+    border-radius: 0;
+    background: #18214C !important;
+  }
+
+  .p-buttonset .p-button:first-of-type {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background: #18214C;
+  }
+
+  .p-buttonset .p-button:last-of-type {
+    background: #18214C;
+  }
+
+  p-calendar {
+    direction: ltr !important;
+  }
+
+  .p-multiselect {
+    border-radius: 2rem !important;
+    border: 1px solid #000 !important;
+    background: rgba(245, 245, 245, 1) !important;
+    color: #393939 !important;
+    font-family: Assistant !important;
+    width: 15vw !important;
+    height: 2.5rem !important;
+    text-align: center;
+    vertical-align: middle;
+  }
+ 
+  .p-multiselect-item {
+    border-radius: 25px !important;
+  }
+ 
+  .p-multiselect .ng-star-inserted {
+    border: none !important;
+  }
+ 
+  .p-multiselect-items {
+    margin-bottom: 0 !important;
+    padding-left: 0 !important;
+    list-style-type: none;
+  }
+}
+
+label {
+  padding: 12px 12px 12px 0;
+}
+
+.container {
+  padding: 20px;
+}
+
+.col-25 {
+  width: 13%;
+}
+
+.col-75 {
+  width: 87%;
+  
+  /* flex-wrap: wrap; */
+}
+
+.addition_tab{
+  display: flex;
+}
+.row {
+  margin: 1%;
+  
+}
+
+.sub {
+  margin-right: 1%;
+  background: #18214C !important;
+  border-color: #18214C !important;
+}
+
+.location input {
+  width: 12%;
+}
+
+.selectCity {
+  margin-left: 1%;
+}
+
+.shour {
+  text-align: center;
+}
+
+.options {
+  border-radius: 25px;
+}
+
+.bigInput {
+  width: 431px;
+}
+
+
+
+
+@media only screen and (max-width: 600px) {
+  .small-size {
+    display: block;
+    margin-bottom: 1.5%;
+  }
+
+  .bigInput {
+    width: 250px;
+  }
+}

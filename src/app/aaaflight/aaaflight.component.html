@@ -1,0 +1,7 @@
+<H1>Flight</H1>
+<div *ngFor="let f of flights" style="display: flex; justify-content: space-between;">
+<div>קוד  {{f.idFlight}}</div>
+<div>שם:   {{f.nameFlight}}</div>
+<div>משקל מירבי  {{f.maxWeight}}</div>
+<button (click)="goToPackage(f)">go to package</button>
+</div>

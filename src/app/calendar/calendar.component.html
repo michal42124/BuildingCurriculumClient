@@ -1,0 +1,43 @@
+
+<br>
+<full-calendar id="1" [options]="calendarOptions" class="full-calendar"></full-calendar>
+<div class="card flex justify-content-center prompt-content dialog-container">
+
+    <p-dialog [(visible)]="visibleEventType" [style]="{ width: '270.88px'}" class="my-p-dialog">
+        <div class="header-container">
+            <div class="h4">הוסף ארוע</div>
+            <p-button icon="pi pi-times" (click)="closeAddEvent()" styleClass="custom-icon p-button-rounded"
+                class="exit-button" [style]="{direction:'rtl'}" id="exit-button-id"></p-button>
+        </div>
+
+        <div>
+            <label class="my-label" htmlFor="eventName">שם הארוע</label>
+            <br>
+            <input pInputText id="eventName" [(ngModel)]="titleAddEvent" name="eventName" ngDefaultControl />
+        </div>
+        <!-- </span> -->
+        <div class="flex py-2 justify-content-center">
+            <p-dropdown [style]="{border:'1px solid black'}" class="p-dropdown" appendTo="body"
+                [options]="EventsTypesOptions" [(ngModel)]="selectedEventType" ngDefaultControl
+                placeholder="בחר סוג ארוע" optionLabel="name" (ngModelChange)="selectedEventTypeFunc()"></p-dropdown>
+        </div>
+        <!-- <span class="p-float-label" *ngIf="isVacation"> -->
+        <div *ngIf="isVacation">
+            <label class="my-label" htmlFor="endVacation">סוף החופשה</label>
+            <br>
+            <input pInputText id="endVacation" (click)="showDatePicker()" [(ngModel)]="receivedDataString" name="endVacation" ngDefaultControl />
+        </div>
+        <!-- </span> -->
+        <!-- <button (click)="showDatePicker()">Open Date Picker</button> -->
+        <p-button icon="pi pi-check" (click)="saveEvent(titleAddEvent)" label="שמור ארוע" >
+        </p-button>
+    </p-dialog>
+</div>
+
+
+<p-dialog header="" [(visible)]="displayDatePicker" class="datepicker-calendar" (onShow)="func()">
+    <p-button icon="pi pi-times" (click)="closeDatePicker()" styleClass="custom-icon p-button-rounded"
+        class="exit-button" [style]="{marginTop:'-10px',marginRight:'120px'}" id="exit-button-id"></p-button>
+    <app-datepicker-calendar *ngIf="displayDatePicker && myDatePicker" class="calendar"
+        (dataToParent)="receiveDataFromChild($event)"></app-datepicker-calendar>
+</p-dialog>

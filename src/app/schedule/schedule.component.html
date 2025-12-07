@@ -1,0 +1,91 @@
+<div class="card all-the-table">
+    <p-table styleClass="p-datatable-gridlines" [value]="schedule" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template pTemplate="header">
+            <tr style="text-align-last:center">
+                <th></th>
+                <th>ראשון</th>
+                <th>שני</th>
+                <th>שלישי</th>
+                <th>רביעי</th>
+                <th>חמישי</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+            <tr>
+                <td *ngFor="let cell of row;let j=index" [style.background-color]="schedule[rowIndex][j].color">
+                    <div class="card flex justify-content-center my-container">
+                        <p *ngIf="j===0" style="text-align: center;">{{cell}}</p>
+                        <div class="event" *ngIf="j!==0" (click)="handleClick(rowIndex,j)"
+                            value="schedule[rowIndex][j].event">
+                            <p-dropdown appendTo="body" [style]="{width: '30%'}" [options]="lessons" optionLabel="name"
+                                [(ngModel)]="selectedCourse && selectedCourse.name" [filter]="true" filterBy="name"
+                                [showClear]="true" placeholder="בחר שיעור" dir="rtl"
+                                *ngIf="schedule[rowIndex][j].showPdropDown" (onChange)="saveEvent()">
+                            </p-dropdown>
+                            <!-- </div> -->
+                            <div class="icons">
+                                <div class="trash">
+                                    <p-button *ngIf="schedule[rowIndex][j].trash" styleClass="custom-icon"
+                                        icon="pi pi-trash" (click)="deleteEvent(rowIndex,j,$event)">
+                                    </p-button>
+                                </div>
+                                <div class="edit">
+                                    <p-button *ngIf="schedule[rowIndex][j].edit" styleClass="custom-icon"
+                                        icon="pi pi-file-edit" (click)="edit(rowIndex,j)">
+                                    </p-button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="subject" *ngIf="schedule[rowIndex][j].event">
+                            {{schedule[rowIndex][j].event.name}}
+                        </div>
+                        <div *ngIf="schedule[rowIndex][j].event" [pTooltip]="tooltipText" class="tooltip"></div>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+<p-button label="שמור" styleClass="p-button-outlined p-button-secondary" [disabled]="submit"
+    (click)="saveChanges()"></p-button>
+<p-button label="שמור כטיוטה" styleClass="p-button-outlined p-button-secondary" [disabled]="false"
+    (click)="saveDraftChanges()"></p-button>
+<!-- <p-dialog header="קבע ארוע" [(visible)]="visible" [style]="{ width: '50vw' }" class="prompt">
+    <div class="card flex justify-content-center selectWindow" >
+        <p-dropdown appendTo="body" [style]="{width: '30%'}" [options]="options" [(ngModel)]="selectedCourse && selectedCourse.name"
+            [filter]="true" filterBy="name" [showClear]="true" placeholder="בחר שיעור" dir="rtl" >
+        </p-dropdown>
+    </div>
+    <ng-template pTemplate="footer">
+        <p-button icon="pi pi-check" (click)="saveEvent()" label="Ok" styleClass="p-button-text"></p-button>
+    </ng-template>
+</p-dialog> -->
+
+
+
+<!-- <p-dialog header="set event" [(visible)]="visible" [style]="{ width: '50vw' }" class="prompt">
+    <div class="card flex justify-content-center selectWindow">
+      <p-dropdown appendTo="body" [style]="{width: '30%'}" [options]="options" [(ngModel)]="selectedCourse && selectedCourse.name" [filter]="true" filterBy="name" [showClear]="true" placeholder="select a class" dir="rtl"></p-dropdown>
+    </div>
+  </p-dialog> -->
+
+<!-- pie -->
+
+  <div id="pie">
+    <h4>מחיר</h4>
+<div class="card flex justify-content-center" id="pp">
+    <p-chart type="pie" [data]="data1" [options]="optionsPie"></p-chart>
+</div>
+<h4>סוג למידה</h4>
+<div class="card flex justify-content-center" id="pp">
+    <p-chart type="pie" [data]="data2" [options]="optionsPie"></p-chart>
+</div>
+<h4>שעות</h4>
+<div class="card flex justify-content-center" id="pp">
+    <p-chart type="pie" [data]="data3" [options]="optionsPie"></p-chart>
+</div>
+<h4>תוכן</h4>
+<div class="card flex justify-content-center" id="pp">
+    <p-chart type="pie" [data]="data4" [options]="optionsPie"></p-chart>
+</div>
+</div>

@@ -1,0 +1,242 @@
+<form action="/action_page.php" id="f1" (ngSubmit)="save(myForm)" #myForm="ngForm" name="allForm">
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">שם התוכנית</label>
+        </div>
+        <div class="col-75">
+            <input type="text" pInputText [(ngModel)]="buildingCurriculum.buildingCurriculumName"
+                name="buildingCurriculumName" class="bigInput small-size" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="lname">מס' שעות</label>
+        </div>
+        <div class="col-75">
+            <p-inputNumber inputId="integeronly" placeholder="מינימום" [(ngModel)]="buildingCurriculum.minHours"
+                name="minHours" class="midInp" class="small-size"> </p-inputNumber>
+            <p-inputNumber inputId="integeronly" placeholder="מקסימום" [(ngModel)]="buildingCurriculum.maxHours"
+                name="maxHours" class="midInp" class="small-size"> </p-inputNumber>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">מיקום</label>
+        </div>
+        <div class="col-75 location">
+            <p-dropdown [options]="rooms" [(ngModel)]="selectedRoom" optionLabel="nameLocation" [showClear]="true"
+                name="room" placeholder="בחר מיקום" class="midInp" class="small-size">
+                <ng-template pTemplate="selectedItem">
+                    <div class="flex align-items-center gap-2" *ngIf="selectedRoom">
+                        <div>{{ selectedRoom.nameLocation }}</div>
+                    </div>
+                </ng-template>
+            </p-dropdown>
+
+            <p-button icon="pi pi-plus" styleClass="p-button-rounded" class="save-event" data-bs-toggle="modal"
+                data-bs-target="#locationModal"></p-button>
+            <div class="modal fade" id="locationModal" role="dialog" aria-labelledby="locationModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="locationModalLabel"> הוספת מיקום</h5>
+                        </div>
+                        <div class="modal-body">
+                            <app-location></app-location>
+                        </div>
+
+                        <div class="modal-footer">
+                            <p-button label="שמור" (click)="saveTheLocation()" class="small-size"
+                                data-bs-dismiss="modal"></p-button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">מחיר </label>
+        </div>
+        <div class="col-75">
+            <p-inputNumber inputId="integeronly" placeholder="מינימום" [(ngModel)]="buildingCurriculum.minPrice"
+                name="minPrice" class="small-size"> </p-inputNumber>
+            <p-inputNumber inputId="integeronly" placeholder="מקסימום" [(ngModel)]="buildingCurriculum.maxPrice"
+                name="maxPrice" class="small-size"> </p-inputNumber>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">הנחה </label>
+        </div>
+        <div class="col-75">
+            <p-dropdown [options]="KindDiscount" [(ngModel)]="selectedKindDiscount" (onChange)="setCaption()"
+                [showClear]="true" name="KindDiscount" placeholder=" סוג הנחה" class="midInp" class="small-size">
+                <ng-template pTemplate="selectedItem">
+                    <div class="flex align-items-center gap-2" *ngIf="selectedKindDiscount">
+                        <div>{{ selectedKindDiscount }}</div>
+                    </div>
+                </ng-template>
+            </p-dropdown>
+            <p-inputNumber inputId="integeronly" placeholder="{{captionOnDiscount}}" [(ngModel)]="valueDiscount"
+                name="discount" class="midInp" class="small-size">
+            </p-inputNumber>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">מטרת לימוד </label>
+        </div>
+        <div class="col-75 addition_tab">
+            <div *ngFor="let purposeStudies of purposeStudiesArr; let i=index" class="container-kind-percent">
+                <p-dropdown [options]="listAllPurposeStudiesOptions"
+                    [(ngModel)]="purposeStudies.purposeStudies.purposeStudiesName" optionLabel="name" [showClear]="true"
+                    [name]="'purposeStudies'+i" placeholder="מטרת לימוד" class="midInp" class="small-size">
+                    <ng-template pTemplate="selectedItem">
+                        <div class="flex align-items-center gap-2"
+                            *ngIf="purposeStudies.purposeStudies.purposeStudiesName">
+                            <div>{{ purposeStudies.purposeStudies.purposeStudiesName.name }}</div>
+                        </div>
+                    </ng-template>
+                </p-dropdown>
+                <input style="width: 85px;" type="number" pInputText placeholder="אחוז"
+                    [(ngModel)]="purposeStudies.buildingCurriculumPurposeStudies.MinPurposePercent"
+                    [name]="'myPercentPurpose' + i" class="small-size" />
+            </div>
+            <p-button icon="pi pi-plus" (click)="addPurpose()" styleClass="p-button-rounded"
+                class="save-event"></p-button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">סוג למידה </label>
+        </div>
+        <div class="col-75 addition_tab">
+            <div *ngFor="let learningStyle of learningStyleArr; let i=index" class="container-kind-percent">
+                <p-dropdown [options]="listAllLearningStyleOptions" [(ngModel)]="learningStyle.learningStyle.name"
+                    optionLabel="name" [showClear]="true" [name]="'kind'+i" placeholder=" סוג" class="small-size">
+                    <ng-template pTemplate="selectedItem">
+                        <div class="flex align-items-center gap-2" *ngIf="learningStyle.learningStyle.name">
+                            <div>{{ learningStyle.learningStyle.name.name }}</div>
+                        </div>
+                    </ng-template>
+                </p-dropdown>
+                <input style="width: 85px;" type="number" pInputText placeholder="אחוז"
+                    [(ngModel)]="learningStyle.buildingCurriculumTypeLearn.typeLearnPercent" [name]="'mykindPercent'+i"
+                    class="small-size" />
+            </div>
+            <p-button icon="pi pi-plus" (click)="addKind()" styleClass="p-button-rounded" class="save-event"></p-button>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">תכנים לתוכנית </label>
+        </div>
+        <div class="col-75 addition_tab">
+            <div *ngFor="let learningContents of learningContentsArr; let i=index">
+                <p-dropdown [options]="listAllLearningContentsOptions"
+                    [(ngModel)]="learningContents.learningContents.LearningContentsName" optionLabel="name"
+                    [showClear]="true" [name]="'content'+i" placeholder="בחר תוכן" styleClass="options"
+                    class="small-size">
+                    <ng-template pTemplate="selectedItem">
+                        <div class="flex align-items-center gap-2"
+                            *ngIf="learningContents.learningContents.LearningContentsName">
+                            <div>{{ learningContents.learningContents.LearningContentsName.name }}</div>
+                        </div>
+                    </ng-template>
+                </p-dropdown>
+                <input type="number" pInputText placeholder="אחוז"
+                    [(ngModel)]="learningContents.buildingCurriculumContents.minimumContentPercentage"
+                    [name]="'mycontentPercent'+i" class="small-size" />
+            </div>
+            <p-button icon="pi pi-plus" (click)="addContent()" styleClass="p-button-rounded"
+                class="save-event"></p-button>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">ימים אפשריים </label>
+        </div>
+        <div class="col-75">
+            <p-selectButton [options]="days" [(ngModel)]="value" [multiple]="true" optionLabel="dayName" name="day"
+                class="small-size"></p-selectButton>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">שעות אפשריות </label>
+        </div>
+        <div class="col-75 addition_tab">
+            <div *ngFor="let time of timeArr; let i=index">
+                <p-calendar [(ngModel)]="time.startTime" [timeOnly]="true" hourFormat="24" [name]="'startHour'+i"
+                    placeholder="משעה" class="shour midInp small-size"></p-calendar>
+                <p-calendar [(ngModel)]="time.endTime" [timeOnly]="true" hourFormat="24" [name]="'EndHour'+i"
+                    placeholder="עד שעה" class="shour midInp small-size"></p-calendar>
+            </div>
+            <p-button icon="pi pi-plus" (click)="addTime()" styleClass="p-button-rounded"></p-button>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">הגבלות נרשם </label>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-25">
+            <label for="fname"> מין </label>
+        </div>
+        <div class="col-75">
+            <p-multiSelect [showToggleAll]="false" [filter]="false" [options]="gender" [(ngModel)]="selectedGender"
+                optionLabel="name" placeholder="בחר מין" name="gender" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">גיל </label>
+        </div>
+        <div class="col-75">
+            <p-inputNumber inputId="integeronly" placeholder="מגיל" [(ngModel)]="registrantRestrictions.fromAge"
+                name="fromAge"> </p-inputNumber>
+            <p-inputNumber inputId="integeronly" placeholder="עד גיל" [(ngModel)]="registrantRestrictions.toAge"
+                name="toAge"> </p-inputNumber>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">מקום יישוב </label>
+        </div>
+        <div class="col-75">
+            <p-multiSelect [options]="registrantCities" [(ngModel)]="selectedRegistrantCities" optionLabel="label"
+                placeholder="בחר עיר" name="registrantCity" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-25">
+            <label for="fname">מסמכים </label>
+        </div>
+        <div class="col-75">
+            <div *ngFor="let doc of registrantDocumentsArr; let i=index">
+                <input type="text" pInputText [(ngModel)]="doc.registrantDocuments.docName" [name]="'docName'+i"
+                    class="small-size" placeholder="שם מסמך" />
+                <p-multiSelect [showToggleAll]="false" [filter]="false" [options]="documents"
+                    [(ngModel)]="doc.selectedDocuments" optionLabel="name" placeholder="בחר סוג מסמך" [name]="'docType'+i" />
+            </div>
+            <p-button icon="pi pi-plus" (click)="addRegistrantDoc()" styleClass="p-button-rounded"></p-button>
+
+        </div>
+    </div>
+    <button pButton type="submit" label="שמור עמוד והמשך" class="small-size sub"></button>
+</form>
+

@@ -1,0 +1,401 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "~bootstrap/dist/css/bootstrap.css";
+@import '~bootstrap/dist/css/bootstrap.min.css';
+
+body {
+    font-family: var(--font-family);
+    direction: rtl;
+    --primary-color:gray!important;
+    --primary-color:gray!important;
+}
+
+
+.custom-icon .pi {
+    color: black;
+    border: none !important;
+}
+
+.custom-icon {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.icon-button:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.p-button.p-button-secondary.p-button-text,
+.p-buttonset.p-button-secondary>.p-button.p-button-text,
+.p-splitbutton.p-button-secondary>.p-button.p-button-text {
+    /* background-color: rgb(227, 216, 216)!important; */
+    background-color: rgb(204, 202, 202) !important;
+    border-radius: 20px;
+    border-color: black !important;
+    color: black !important;
+    /* width: 110% !important; */
+    margin: 50px !important;
+    margin-bottom: 10px !important;
+    margin-top: 20px !important;
+}
+
+.p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link {
+    padding: 0.75rem 1.25rem;
+    color: #c45e2f !important;
+    border-radius: 6px;
+    transition: box-shadow 0.2s;
+    background-color: rgb(227, 216, 216) !important;
+    -webkit-user-select: none;
+    user-select: none;
+    margin: 5px !important;
+    margin-bottom: 10px !important;
+    margin-top: 20px !important;
+    /* border-color: rgb(183, 176, 176); */
+    width: 85%;
+}
+
+.pi:before {
+
+
+    align-items: center;
+    display: flex;
+    color: #8e5f07;
+    justify-content: flex-end;
+    border-radius: 0% !important;
+}
+.p-calendar .p-inputtext {
+    border-radius: 20px;
+    border-color: black;
+    text-align: center;
+    color: black;
+
+}
+.p-calendar{
+    /* padding: 10%; */
+
+}
+
+.fc.fc-theme-standard .fc-toolbar .fc-button-group .fc-button:first-child {
+    /* border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    width: 3vw;
+    height: 3vw;
+    font-size: xx-small; */
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 3px;
+    border-top-right-radius: 3px;
+}
+/* .save-event {
+    background-color: #18214C!important;
+    border-radius: 41px!important;
+    border: 1px solid #18214C!important;
+    color: white !important;
+  } */
+  .p-button.p-button-icon-only.p-button-rounded {
+    background-color: #18214C!important;
+    border-radius: 41px!important;
+    border: 1px solid #18214C!important;
+    color: white !important;
+}
+.fc.fc-theme-standard .fc-toolbar .fc-button-group .fc-button:last-child {
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+.fc-toolbar-chunk button {
+    background-color: black !important;
+    border-color: black !important;
+    font-family: Almoni DL AAA;
+    border-radius: 18px !important;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 24.28px;
+    text-align: center;
+}
+
+.fc-toolbar-chunk {
+    color: black !important;
+    font-style: italic !important;
+}
+
+body {
+   background-image: url('assets/background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+p-dialog div .p-dropdown {
+    display: inline-flex !important;
+    cursor: pointer !important;
+    /* position: relative !important; */
+    /* -webkit-user-select: none !important; */
+    /* user-select: none !important; */
+    /* border:0px solid #000 !important; */
+    background-color: #F5F5F5 !important;
+    border-radius: 41px !important;
+    color: #AFAFAF !important;
+    width: 100% !important;
+}
+
+p-dropdown {
+    display: inline-flex !important;
+    cursor: pointer !important;
+    position: relative !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    /* border: 0px solid #000 !important; */
+    background-color: #F5F5F5 !important;
+    border-radius: 41px !important;
+    color: #AFAFAF !important;
+   /* width: 100% !important; */
+    transition: box-shadow 0.2s;
+    margin-left: 0.5rem;
+}
+
+p-dropdown:focus {
+    outline: none;
+    border-color: #000;
+    /* border: none !important; */
+    outline: none !important;
+    /* box-shadow: none !important; */
+    transition: box-shadow 0.2s;
+
+}
+
+.p-dropdown .p-component {
+    width: 100% !important;
+}
+.p-dialog-header-icons {
+    visibility: hidden !important;
+    height: 0vh;
+}
+
+.p-dialog-draggable .p-dialog-header {
+    padding-top: 1vh !important;
+}
+
+.p-overlay {
+    text-align: right !important;
+}
+
+/* גישה לכותרות של הימים יום א ב וכו */
+/* .fc .fc-col-header-cell {
+    background-color: aqua!important;
+  } */
+/* .fc-day.fc-day-past.fc-day-other.fc-daygrid-day{
+    background-color: aqua!important;
+} */
+/* class="fc-day fc-day-mon fc-day-past fc-day-other fc-daygrid-day" */
+.highlighted-day {
+    background-color: rgb(203, 243, 186) !important;
+}
+
+.vacation-day {
+    background-color: rgba(0, 0, 0, 0) !important;
+    border: rgba(0, 0, 0, 0) !important;
+    font-size: 100%!important;
+    text-align: center!important;
+}
+.exit-button:focus{
+    color: red, !important;
+    outline: none;
+    border-color: none!important;
+    /* border: none !important; */
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: none!important;
+    /* transition: box-shadow 0.2s; */
+
+}
+.fc-toolbar-chunk:focus {
+    /* color: black !important; */
+    /* font-style: italic !important; */
+    box-sizing: initial!important;
+    box-shadow: rgba(0,0,0,0)!important;
+}
+.fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 1.5em;
+    text-align: center!important;
+}
+
+.p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link {
+    padding: 0.75rem 1.25rem;
+    color: #c45e2f !important;
+    border-radius: 6px;
+    transition: box-shadow 0.2s;
+    background-color: rgb(227, 216, 216) !important;
+    -webkit-user-select: none;
+    user-select: none;
+    margin: 5px !important;
+    margin-bottom: 10px !important;
+    margin-top: 20px !important;
+    /* border-color: rgb(183, 176, 176); */
+    width: 85%;
+}
+
+.pi:before {
+
+    align-items: center;
+    display: flex;
+    color: #8e5f07;
+    justify-content: flex-end;
+    border-radius: 0% !important;
+}
+
+
+.fc.fc-theme-standard .fc-toolbar .fc-button-group .fc-button:first-child {
+    /* border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    width: 3vw;
+    height: 3vw;
+    font-size: xx-small; */
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 3px;
+    border-top-right-radius: 3px;
+    background-color: aqua !important;
+}
+/* .save-event {
+    background-color: #18214C!important;
+    border-radius: 41px!important;
+    border: 1px solid #18214C!important;
+    color: white !important;
+  } */
+  .p-button.p-button-icon-only.p-button-rounded {
+    background-color: #18214C!important;
+    border-radius: 41px!important;
+    border: 1px solid #18214C!important;
+    color: white !important;
+}
+.fc.fc-theme-standard .fc-toolbar .fc-button-group .fc-button:last-child {
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+.fc-toolbar-chunk button {
+    background-color: black !important;
+    border-color: black !important;
+    font-family: Almoni DL AAA;
+    border-radius: 18px !important;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 24.28px;
+    text-align: center;
+}
+
+.fc-toolbar-chunk {
+    color: black !important;
+    font-style: italic !important;
+}
+
+body {
+   background-image: url('assets/background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+p-dialog div .p-dropdown {
+    display: inline-flex !important;
+    cursor: pointer !important;
+    /* position: relative !important; */
+    /* -webkit-user-select: none !important; */
+    /* user-select: none !important; */
+    /* border:0px solid #000 !important; */
+    background-color: #F5F5F5 !important;
+    border-radius: 41px !important;
+    color: #AFAFAF !important;
+    width: 100% !important;
+}
+
+
+
+p-dropdown:focus {
+    outline: none;
+    border-color: #000;
+    /* border: none !important; */
+    outline: none !important;
+    /* box-shadow: none !important; */
+    transition: box-shadow 0.2s;
+
+}
+
+.p-dropdown .p-component {
+    width: 100% !important;
+}
+
+.p-dialog-header-icons {
+    visibility: hidden !important;
+    height: 0vh;
+}
+
+.p-dialog-draggable .p-dialog-header {
+    padding-top: 1vh !important;
+}
+
+.p-overlay {
+    text-align: right !important;
+}
+
+/* גישה לכותרות של הימים יום א ב וכו */
+/* .fc .fc-col-header-cell {
+    background-color: aqua!important;
+  } */
+/* .fc-day.fc-day-past.fc-day-other.fc-daygrid-day{
+    background-color: aqua!important;
+} */
+/* class="fc-day fc-day-mon fc-day-past fc-day-other fc-daygrid-day" */
+.highlighted-day {
+    background-color: rgb(203, 243, 186) !important;
+}
+
+.vacation-day {
+    background-color: rgba(0, 0, 0, 0) !important;
+    border: rgba(0, 0, 0, 0) !important;
+    font-size: 100%!important;
+    text-align: center!important;
+}
+.exit-button:focus{
+    color: red, !important;
+    outline: none;
+    border-color: none!important;
+    /* border: none !important; */
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: none!important;
+    /* transition: box-shadow 0.2s; */
+
+}
+.fc-toolbar-chunk:focus {
+    /* color: black !important; */
+    /* font-style: italic !important; */
+    box-sizing: initial!important;
+    box-shadow: rgba(0,0,0,0)!important;
+}
+.fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 1.5em;
+    text-align: center!important;
+}
+.p-datatable .p-datatable-thead > tr > th {
+    text-align: center!important;
+}
+.p-datatable .p-datatable-tbody > tr > td {
+    text-align: center!important;
+}
+/* :host ::ng-deep {
+    #myTable {
+      .p-datatable-header {
+        background-color: red;
+      }
+    }
+  } */
+
+  .p-dropdown-panel .p-dropdown-header {
+    padding-right: 15% !important;
+}

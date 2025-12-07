@@ -1,0 +1,261 @@
+/* :host ::ng-deep{
+
+    .p-dropdown{
+        width: 100%!important;
+        margin-left: 30%!important;
+        margin-top: 15%!important;
+
+
+    }
+} */
+
+.all-the-table {
+    direction: rtl;
+    text-align: center;
+    /* width: 1316px; */
+    width: 85%;
+    height: 100vh;
+    /* height: 675px; */
+    flex-shrink: 0;
+    /* border: 1px solid #000; */
+}
+
+.my-container {
+    display: flex;
+    direction: ltr;
+    text-align: center;
+}
+
+
+.subject {
+    flex: 3;
+    display: grid;
+    /* height: 4vh; */
+    margin-top: 5%;
+    text-align: center!important;
+/* margin-right: 1px; */
+}
+
+
+.p-datatable .p-datatable-thead>tr>th {
+    text-align: center;
+}
+
+.p-datatable .p-datatable-tbody>tr>td {
+    text-align: center;
+}
+
+.selectWindow {
+    height: 18vh;
+    text-align: center;
+}
+
+.prompt {
+    background-color: white;
+}
+
+td {
+    width: 8vw;
+    height: 5vh;
+    font-weight: bolder;
+    text-align: center;
+    border-left:1px solid #EBEBEB!important;
+}
+
+th {
+    font-weight: bolder;
+    border-left:1px solid #EBEBEB!important;
+}
+
+.edit,
+.trash {
+    width: 1vw;
+}
+
+.tooltip {
+    background-color: rgba(0, 0, 0, 0);
+    width: 0.5vw;
+
+}
+
+.disabled-option {
+    color: gray;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.icons {
+    /* display: grid; */
+    /* flex:1; */
+    /* margin-right:50%; */
+
+}
+
+.pie {
+    /* margin-top: 5%; */
+    /* padding: 0.6%; */
+    /* border: 2px solid black; */
+    width: 25%;
+    /* height: 65%; */
+    height: 110%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* background-color: black; */
+
+
+}
+
+.pp {
+    /* border: 2px solid black;
+    border-radius: 100%; */
+    width: 60% !important;
+    height: 60% !important;
+    padding: 0% !important;
+    margin: 0% !important;
+
+    /* padding-left: 1%; */
+}
+
+h4 {
+    text-align: center;
+}
+
+.p-chart {
+    border: 1px solid transparent;
+}
+
+.page {
+    display: flex;
+    flex: flex;
+    flex-wrap: nowrap;
+}
+
+.card all-the-table {
+    width: 100vh;
+}
+
+/* p-chart{
+    width: 20%!important;
+    height: 22%!important;
+  } */
+.my-input {
+
+    background-color: #F5F5F5;
+    border-radius: 41px;
+    border: 1px solid #000;
+    color: #AFAFAF;
+    width: 100%;
+}
+
+.my-input:focus {
+    outline: none;
+    border-color: #000;
+    /* border: none !important; */
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.my-input:hover {
+    background-color: #F5F5F5;
+    color: #AFAFAF;
+    border-color: #000;
+}
+
+.dropdown-container {
+    /* margin-top: 10%!important; */
+    /* margin-right: 10%!important; */
+    margin: auto 0 !important;
+    flex:1
+}
+
+:host::ng-deep .save-event {
+    background-color: #18214C!important;
+    border-radius: 41px!important;
+    border: 1px solid #18214C!important;
+    color: white !important;
+    width: 15%!important;
+}
+
+:host::ng-deep .save-event:hover,
+.save-event:focus,.save-event:active {
+    background-color: #222d67;
+    /* border-radius: 41px; */
+    border: 1px solid #222d67;
+    box-shadow: none!important;
+}
+
+
+#pie-label{
+    text-align: center;
+    margin-bottom: -1vh;
+}
+.event {
+    background-color: rgba(0, 0, 0, 0);
+    cursor: pointer;
+    min-height: 1em;
+    /* margin-right: -2vw; */
+    margin-top: -2vh;
+    /* margin-left: -1vw; */
+    /* flex: 1; */
+    /* display: flex; */
+    /* flex-wrap: wrap; */
+    /* direction: rtl; */
+}
+::ng-deep .p-dropdown-items-wrapper {
+    direction: rtl;
+}
+::ng-deep .p-dropdown{
+    margin:0 auto;
+}
+/* ::ng-deep td{
+  text-align: center;
+} */
+/* ::ng-deep .rtl-column {
+    width:20%!important;
+    direction:rtl;
+} */
+.icon-event{
+    display:flex;
+    flex-wrap: wrap;
+}
+.tooltip-container {
+    pointer-events: auto;
+}
+
+/* CSS to disable tooltips on disabled elements */
+.p-disabled .tooltip-container {
+    pointer-events: none;
+}
+/* .ng-star-inserted{
+    border:none!important
+} */
+/* card flex justify-content-right my-container ng-star-inserted */
+div.card.flex.justify-content-right.my-container.ng-star-inserted{
+    border:none!important
+}
+td.event.ng-star-inserted{
+    width: 20%!important;
+}
+td.ng-star-inserted{
+    width: 20%!important;
+}
+th.event.ng-star-inserted{
+    width: 20%!important;
+}
+div.card.flex.justify-content-right.my-container.ng-star-inserted *:hover{
+    background-color: transparent!important;
+    border: white!important;
+}
+
+.p-dropdown-panel .p-dropdown-header {
+    width:100%!important;
+    margin-right:0!important;
+    margin-left:0!important;
+}
+
+div.flex.py-2.justify-content-center *:hover{
+    background-color: transparent!important;
+    border: white!important;
+}

@@ -1,0 +1,14 @@
+<h1>Package</h1>
+<h2> מספר טיסה לבחירת חבילות {{flightId}}</h2><br/>
+<h3>משקל מקסימלי {{flight.maxWeight}}</h3><br/>
+<h3>המשקל שבחרת {{this.selectedWeight}}</h3>
+
+<div *ngFor="let p of packages" style="display: flex; justify-content: space-between;">
+<div>קוד  {{p.idPackage}}</div>
+<div>שם:   {{p.namePackage}}</div>
+<div>משקל   {{p.weight}}</div>
+<input type="checkbox" (change)="packageSelected(p,$event)"/>
+<!-- <button (click)="goToPackage(f)">go to package</button> -->
+</div>
+
+<button (click)="save()" [disabled]="this.isAbleToSave">שמירה</button>

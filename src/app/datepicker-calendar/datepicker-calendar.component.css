@@ -1,0 +1,51 @@
+.calendar-container {
+    width: 30vw;
+    height: 30vh;
+    margin: 0 auto;
+    font-size: 70%;
+    font-weight: bolder;
+}
+
+tr {
+    height: 0.1vh;
+}
+
+td {
+    width: 0.1vw;
+    height: 0.1vh;
+
+}
+/* .fc.fc-theme-standard .fc-toolbar .fc-button{
+    width:10%;
+    height: 5%;
+    font-size: x-small;
+} */
+table{
+    width: 20%;
+    height:30%;
+}
+/* .fc-daygrid-day-frame fc-scrollgrid-sync-inner{
+    width:2px;
+    height:2px;
+} */
+/* .fc-prev-button .fc-button .fc-button-primary{
+    width: 10px;
+    height:10px;
+} */
+/* .fc.fc-theme-standard .fc-toolbar .fc-button-group .fc-button:first-child {
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    width: 3vw;
+    height: 3vw;
+    font-size: xx-small;
+    border-bottom-right-radius: 3px;
+    border-top-right-radius: 3px;
+} */
+.line-break {
+    display: block;
+  }
+  /* .fc.fc-theme-standard .fc-view-harness td {
+    color: #495057;
+    border-color: #dee2e6;
+    font-size: 70%!important;
+} */

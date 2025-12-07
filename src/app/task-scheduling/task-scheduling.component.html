@@ -1,0 +1,40 @@
+<h2>תזמון פעולות</h2>
+<div class="inline-container">
+<p>בצע פעולה בתאריך</p>
+:
+<div class="card flex justify-content-center">
+    <p-calendar [(ngModel)]="date" [showTime]=true hourFormat="24" style="direction: ltr;" dateFormat="dd.mm.yy"></p-calendar>
+</div>
+<p-multiSelect [options]="userService.allUsers" [(ngModel)]="selectedUsers" optionLabel="lastName"></p-multiSelect>
+<!-- <p-calendar [(ngModel)]="selectedDate" (onSelect)="select()"></p-calendar> -->
+<!-- <p-calendar [(ngModel)]="selectedDate" style="padding: 1.8%;"></p-calendar> -->
+</div>
+
+<div class="inline-container">
+    <p>בחירת אירוע:</p>
+   <p-button label=" כאן בוחרים אירוע" styleClass="p-button-raised p-button-text p-button-secondary" style="padding: 1.8%; "></p-button>
+</div>
+<br >
+
+
+    <p style="direction: rtl;">בצע פעולה מתוזמנת בהתאם לזמן אירוע:</p>
+    <div class="inline-container">
+   <p-button label="X" styleClass="p-button-raised p-button-text p-button-secondary"></p-button>
+   <p id="p">+</p>
+   <p-button label="בחירת שעה" styleClass="p-button-raised p-button-text p-button-secondary"></p-button>
+   <p id="p">+</p>
+   <p-button label="לפני/אחרי" styleClass="p-button-raised p-button-text p-button-secondary"></p-button>
+    <p id="p">+</p>
+   <p-button label="בחירת אירוע" styleClass="p-button-raised p-button-text p-button-secondary" ></p-button>
+
+   <p-button label="אישור" styleClass="p-button-raised p-button-secondary" (click)="add()" id="p"></p-button>
+</div>
+
+<div class="card flex justify-content-center" id="ccc">
+    <p-calendar class="max-w-full" [(ngModel)]="date" [inline]="true" [showWeek]="true"></p-calendar>
+</div>
+
+<div *ngFor="let cell of taskScheduling1">{{cell.eventID}}</div>
+
+
+

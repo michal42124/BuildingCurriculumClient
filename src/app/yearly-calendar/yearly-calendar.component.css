@@ -1,0 +1,94 @@
+.my-p-dialog {
+    direction: rtl;
+}
+
+.my-label {
+    text-align: right;
+}
+
+.datepicker-calendar {
+    width: 100vw;
+    height: 100vw;
+}
+
+.calendar {
+    width: 270px;
+    height: 60vw;
+}
+.hebrew-day {
+    text-align: right;
+    padding: 0.25rem 0.65rem 0.25rem 0.25rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+    height: 2.75rem;
+    width: 2.75rem;
+}
+.hebrew-day:hover,
+.hebrew-day.focused {
+    background-color: #e6e6e6;
+}
+.hebrew-day.selected {
+    background-color: #007bff;
+    color: white;
+}
+
+.my-input {
+
+    background-color: #F5F5F5;
+    border-radius: 41px;
+    border: 1px solid #000;
+    /* color: #AFAFAF; */
+    color:black;
+    width: 100%;
+}
+
+.my-input:focus {
+    outline: none;
+    border-color: #000;
+    /* border: none !important; */
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.my-input:hover {
+    background-color: #F5F5F5;
+    color: #AFAFAF;
+    border-color: #000;
+}
+.gregorian-num {
+    font-size: 0.5rem;
+    direction: ltr;
+    width: 100%;
+}
+
+.exit-button {
+    margin-right: 96px;
+    margin-top: -10px;
+    transition: box-shadow 0.2s!important;
+
+}
+.h4{
+    margin-right:0;
+}
+.header-container {
+    display: inline-flex;
+}
+
+
+#save-event {
+    background-color: #18214C;
+    border-radius: 41px;
+    border: 1px solid #18214C;
+    color: white !important;
+    width: 100%;
+}
+/* .exit-button:focus{
+    color: red, !important;
+    outline: none;
+    border-color: none!important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: none!important;
+
+} */
+

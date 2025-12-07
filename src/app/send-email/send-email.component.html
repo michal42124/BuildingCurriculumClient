@@ -1,0 +1,75 @@
+<div class="container">
+  <form action="/action_page.php" id="f1" (ngSubmit)="save()" #myForm="ngForm" name="allForm">
+  <div class="row">
+<p><b>שליחת מייל</b></p>
+</div>
+<div class="row">
+<input type="text" pInputText placeholder="שם הפעולה" name="buildingCurriculumName" class="bigInput" [(ngModel)]="newAction.actionName"
+  class="small-size" />
+</div>
+<div class="row">
+<div class="col-25">
+  <label for="fname">שם המייל בתצוגה</label>
+</div>
+<div class="col-75">
+  <input type="text" pInputText name="buildingCurriculumName" placeholder="שם המייל בתצוגה" class="bigInput" class="small-size" [(ngModel)]="newAction.fromDisplayName"/>
+</div>
+</div>
+<div class="row">
+  <div class="col-25">
+    <label for="fname">כותרת המייל</label>
+  </div>
+  <div class="col-75">
+    <input type="text" pInputText name="buildingCurriculumName" placeholder="כותרת המייל" class="bigInput" class="small-size" [(ngModel)]="newAction.mailSubject"/>
+  </div>
+  </div>
+<div class="row">
+<div class="col-25">
+  <label for="fname">גוף ההודעה</label>
+</div>
+<!-- <div class="col-75">
+  <textarea type="text" pInputTextarea name="buildingCurriculumName" placeholder="גוף ההודעה" id="mailBody" class="bigInput" class="small-size"></textarea>
+</div> -->
+<div class="NgxEditor__Wrapper">
+  <ngx-editor-menu [editor]="editor"  [toolbar]="toolbar"> </ngx-editor-menu>
+  <ngx-editor [editor]="editor" [(ngModel)]="json" [disabled]="false" name="body"  [placeholder]="'גוף ההודעה'"></ngx-editor>
+</div>
+</div>
+<div class="row">
+  <div class="col-25">
+    <label for="fname">כתובות מייל לצירוף בעותק</label>
+  </div>
+  <div class="col-75">
+    <input type="text" pInputText name="buildingCurriculumName" placeholder="יש להכניס רשימת כתובות מופרדות בנקודה פסיק" pTooltip="יש להכניס רשימת כתובות מופרדות בנקודה פסיק" class="bigInput" class="small-size" [(ngModel)]="newAction.ccList"/>
+  </div>
+  </div>
+  <div class="row">
+    <div class="col-25">
+      <label for="fname">כתובות מייל לצירוף בעותק מוסתר</label>
+    </div>
+    <div class="col-75">
+      <input type="text" pInputText name="buildingCurriculumName" placeholder="יש להכניס רשימת כתובות מופרדות בנקודה פסיק" pTooltip="יש להכניס רשימת כתובות מופרדות בנקודה פסיק" class="bigInput" class="small-size" [(ngModel)]="newAction.bccList"/>
+    </div>
+    </div>
+<div class="row">
+<div class="col-25">
+  <label for="fname">קבצים סגורים לצירוף</label>
+</div>
+<div class="col-75">
+  <input type="file" pInputText name="buildingCurriculumName" class="bigInput" class="small-size" />
+</div>
+</div>
+<div class="row">
+<div class="col-25">
+  <label for="fname">קבצים פתוחים לצירוף</label>
+</div>
+<div class="col-75">
+  <input type="file" pInputText name="buildingCurriculumName" class="bigInput" class="small-size" />
+</div>
+</div>
+
+<button pButton type="submit" label="שמירה ומעבר לתזמון הפעולה" class="small-size sub"></button>
+</form>
+</div>
+
+

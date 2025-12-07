@@ -1,0 +1,22 @@
+@import "primeicons/primeicons.css";
+
+.line{
+    display: flex;
+    flex-direction: row;
+    direction:rtl;
+}
+#plusButton{
+    padding-left:2.3%;
+    padding-right:2.3%;
+    padding-top: 0.1%;
+    padding-bottom: 0.1%;
+}
+.filter{
+    direction:rtl;
+}
+/* .marg{
+    margin: 2%;
+}
+.padd{
+    margin: 2%
+} */

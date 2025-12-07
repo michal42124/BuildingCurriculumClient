@@ -1,0 +1,15 @@
+
+.locationComponnent{
+    margin-top: 1%;
+}
+@media only screen and (max-width: 1400px) {
+    .small-size {
+      margin-bottom: 1.5%;
+    }
+  }
+@media only screen and (max-width: 600px) {
+    .small-size {
+      display: block;
+      margin-bottom: 1.5%;
+    }
+  }

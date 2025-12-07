@@ -1,0 +1,114 @@
+ :host ::ng-deep{
+
+    .p-dropdown{
+        width: 100%!important;
+        margin-left: 30%!important;
+        margin-top: 15%!important;
+    }
+}
+
+.all-the-table {
+    direction: rtl;
+    text-align: center;
+    width: 1316px;
+    height: 675px;
+    flex-shrink: 0;
+    border: 1px solid #000;
+}
+
+.my-container {
+    display: flex;
+    direction: ltr;
+}
+
+.event {
+    background-color: rgba(0, 0, 0, 0);
+    cursor: pointer;
+    min-height: 1em;
+    margin-right: -2vw;
+    margin-top: -2vh;
+    margin-left: -1vw;
+    flex: 1;
+    /* display: flex; */
+ }
+
+.subject {
+    flex: 1;
+    height: 4vh;
+    margin-top: 2.6vh;
+}
+
+.p-datatable .p-datatable-thead>tr>th {
+    text-align-last: center;
+}
+
+.p-datatable .p-datatable-tbody>tr>td {
+    text-align: left;
+}
+
+.selectWindow {
+    height: 18vh;
+    text-align: center;
+}
+
+.prompt {
+    background-color: white;
+}
+
+td {
+    width: 8vw;
+    height: 5vh;
+    font-weight: bolder;
+}
+
+th {
+    font-weight: bolder;
+}
+
+.edit,.trash {
+    width: 1vw;
+}
+
+.tooltip {
+    background-color: rgba(0, 0, 0, 0);
+    width: 0.5vw;
+}
+
+.disabled-option {
+    color: gray;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.icons{
+    display:grid;
+} 
+
+/* pie */
+#pie{
+    margin-top: 5%;
+    /* padding: 0.6%; */
+    border: 2px solid black;
+    width: 10%;
+    /* height: 3%; */
+    display: flex;
+     flex-direction: column;
+    align-items: center;
+    /* background-color: black; */
+}
+
+#pp{
+    /* border: 2px solid black;
+    border-radius: 100%; */
+    width: 70%;
+    height: 70%;
+    /* padding-left: 1%; */
+}
+
+h4{
+    text-align: center;
+}
+
+.p-chart {
+    border: 1px solid transparent;
+  }

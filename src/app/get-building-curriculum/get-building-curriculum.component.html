@@ -1,0 +1,7 @@
+<input type="number" [(ngModel)]="id" name="buildingCurriculumID" />
+<input type="submit" value="Get BuildingCurriculum by ID" (click)="getBuildingC()">
+<div *ngIf="buildingC">{{buildingC.buildingCurriculumName}} {{buildingC.locationID}} {{buildingC.schoolID}}
+    {{buildingC.payment}} {{buildingC.sumDiscount}} {{buildingC.percentageDiscount}}
+    {{buildingC.roomId}}  {{buildingC.minPrice}}
+    {{buildingC.maxPrice}} {{buildingC.minHours}} {{buildingC.maxHours}}
+</div>
